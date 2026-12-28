@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/*.csv
+artifacts/
+demo_output/
+.env
+.pytest_cache/
+*.pyo
+.env.*
+!.env.example
+.github/modernize/
+ENVIRONMENT_REPORT.md
+reports/figures/
