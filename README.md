@@ -11,15 +11,13 @@ The pipeline validates nine source tables, joins them at order level with SQLite
 From the project root, with 64-bit Python 3.11 installed:
 
     py -3.11 -m venv .venv
-    .\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements-lock.txt
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
 Download the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and extract all nine CSV files to data/raw/. Dataset files are not included.
 
     .\.venv\Scripts\python.exe run_pipeline.py
     .\.venv\Scripts\python.exe -m streamlit run app.py
     .\.venv\Scripts\python.exe -m pytest -q
-
-Alternatively, use setup.bat, run.bat, dashboard.bat and test.bat.
 
 ### Synthetic demo
 

@@ -13,12 +13,12 @@ st.set_page_config(page_title="Olist Delivery Delays", layout="wide")
 st.title("E-commerce Delivery Delays and Review Scores")
 
 if not (ART / "results.json").exists():
-    st.warning("No results yet. Put the CSV files in data/raw/ and run run.bat, then reload this page.")
+    st.warning("No results yet. Put the CSV files in data/raw/ and run python run_pipeline.py, then reload this page.")
     st.stop()
 try:
     R = json.loads((ART / "results.json").read_text(encoding="utf-8"))
 except (OSError, ValueError):
-    st.error("results.json cannot be read. Run run.bat again.")
+    st.error("results.json cannot be read. Run python run_pipeline.py again.")
     st.stop()
 if R["synthetic"]:
     st.error("SYNTHETIC DEMO DATA. These are not business findings.")
@@ -29,13 +29,13 @@ def figure(name):
     if path.exists():
         st.image(str(path))
     else:
-        st.warning(f"Chart {name} is missing. Run run.bat again.")
+        st.warning(f"Chart {name} is missing. Run python run_pipeline.py again.")
 
 
 def table(name, **query):
     path = ART / f"{name}.csv"
     if not path.exists():
-        st.warning(f"Table {name} is missing. Run run.bat again.")
+        st.warning(f"Table {name} is missing. Run python run_pipeline.py again.")
         return
     st.dataframe(pd.read_csv(path), hide_index=True, **query)
 

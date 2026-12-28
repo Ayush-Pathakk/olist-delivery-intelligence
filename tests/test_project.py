@@ -113,7 +113,7 @@ def test_pipeline_model_and_predictions(pipeline_output, loaded):
 
 
 def test_missing_model(tmp_path):
-    with pytest.raises(DataError, match="run.bat"):
+    with pytest.raises(DataError, match=r"python run_pipeline\.py"):
         load_model(tmp_path / "none.joblib")
 
 
@@ -134,4 +134,4 @@ def test_dashboard_pages_render(pipeline_output, monkeypatch):
 def test_dashboard_without_artifacts(tmp_path, monkeypatch):
     monkeypatch.setenv("OLIST_OUTPUT_DIR", str(tmp_path))
     app = AppTest.from_file(APP, default_timeout=60).run()
-    assert not app.exception and "run.bat" in app.warning[0].value
+    assert not app.exception and "python run_pipeline.py" in app.warning[0].value

@@ -57,7 +57,7 @@ def save_plots(y, prob, threshold, out: Path, name: str) -> None:
 
 def load_model(path: Path) -> dict:
     if not Path(path).exists():
-        raise DataError(f"No model found at {path}. Run run.bat first.")
+        raise DataError(f"No model found at {path}. Run python run_pipeline.py first.")
     return joblib.load(path)
 
 
