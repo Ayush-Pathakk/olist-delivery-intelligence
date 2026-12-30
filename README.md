@@ -1,5 +1,7 @@
 # Olist Delivery Intelligence
 
+**[Launch the live demo](https://ayush-olist-intelligence.streamlit.app/)** · Free public aggregate dashboard · No login required
+
 An analysis of late deliveries and customer review scores using the Brazilian Olist e-commerce dataset.
 
 The pipeline validates nine source tables, joins them at order level with SQLite, estimates the relationship between lateness and reviews, and compares models for flagging late orders using information available at purchase time. A Streamlit dashboard displays the results.
