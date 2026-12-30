@@ -6,6 +6,22 @@ The pipeline validates nine source tables, joins them at order level with SQLite
 
 **Stack:** Python 3.11, pandas, SQLite, SciPy, scikit-learn, Streamlit.
 
+## Public interactive demo (no dataset download)
+
+Run the recruiter-facing, read-only dashboard with the historical aggregate snapshot:
+
+    python -m pip install -r requirements.txt
+    python -m streamlit run demo.py --server.address localhost
+
+On Streamlit Community Cloud, deploy from the main branch with `demo.py` as the
+entry point and Python 3.11. The demo requires no secrets, accounts for visitors,
+raw dataset, model artifact, or external service. It exposes interactive month
+filters, regional/category risk, review evidence, model audit, and actual SQL.
+The model audit reports saved held-out performance and deliberately does not
+score live orders. See [snapshot provenance and license](SNAPSHOT.md).
+
+The original `app.py` remains a local dashboard for the full pipeline.
+
 ## Run locally (Windows)
 
 From the project root, with 64-bit Python 3.11 installed:
@@ -16,7 +32,7 @@ From the project root, with 64-bit Python 3.11 installed:
 Download the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and extract all nine CSV files to data/raw/. Dataset files are not included.
 
     .\.venv\Scripts\python.exe run_pipeline.py
-    .\.venv\Scripts\python.exe -m streamlit run app.py
+    .\.venv\Scripts\python.exe -m streamlit run app.py --server.address localhost
     .\.venv\Scripts\python.exe -m pytest -q
 
 ### Synthetic demo
@@ -25,7 +41,7 @@ No dataset download is needed to try the included fixture. Outputs go to demo_ou
 
     .\.venv\Scripts\python.exe run_pipeline.py --data-dir tests/fixtures/synthetic
     $env:OLIST_OUTPUT_DIR = "demo_output"
-    .\.venv\Scripts\python.exe -m streamlit run app.py
+    .\.venv\Scripts\python.exe -m streamlit run app.py --server.address localhost
 
 ## Method
 

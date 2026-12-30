@@ -1,0 +1,244 @@
+{
+  "synthetic": false,
+  "kpis": {
+    "delivered_orders": 96470,
+    "late_orders": 6534,
+    "late_rate": 0.06773090079817559,
+    "median_delivery_days": 10.217476851851853,
+    "average_review": 4.155879529136751,
+    "total_order_value": 13220248.930000002,
+    "late_order_value": 985924.34
+  },
+  "statistics": {
+    "h0": "Review scores of late and on-time orders come from the same distribution.",
+    "h1": "Late orders tend to receive lower review scores (one-sided).",
+    "n_late": 6381,
+    "n_on_time": 89443,
+    "mean_late": 2.270490518727472,
+    "mean_on_time": 4.290386055923885,
+    "median_late": 1.0,
+    "median_on_time": 5.0,
+    "mann_whitney_u": 103305546.0,
+    "mann_whitney_p": 0.0,
+    "welch_t": -100.79084361802471,
+    "welch_p": 0.0,
+    "mean_difference": -2.0198955371964127,
+    "mean_difference_ci95": [
+      -2.0591810456870627,
+      -1.9806100287057626
+    ],
+    "cliffs_delta": -0.6379916974646743,
+    "cliffs_delta_ci95": [
+      -0.6509853398310581,
+      -0.6261808176306338
+    ],
+    "hedges_g": -1.7088487354281412,
+    "negative_share_late": 0.6241968343519825,
+    "negative_share_on_time": 0.09267354628087161,
+    "negative_risk_difference": 0.5315232880711108,
+    "negative_risk_difference_ci95": [
+      0.5194885688503738,
+      0.5435580072918479
+    ],
+    "negative_risk_ratio": 6.735437019537263,
+    "assumptions": {
+      "skew_late": 0.7288619244363981,
+      "skew_on_time": -1.7341348534324004,
+      "levene_p": 1.4129328855736752e-291,
+      "note": "Scores are ordinal, bounded and non-normal, so Mann-Whitney is primary. Welch allows unequal variances. Both assume independent orders; repeat sellers and customers weaken this."
+    },
+    "stratified": [
+      {
+        "strata": "category",
+        "difference": -2.014614831356594,
+        "ci95": [
+          -2.074691994362095,
+          -1.9552519594697213
+        ],
+        "late_orders_covered": 1.0
+      },
+      {
+        "strata": "customer_state",
+        "difference": -2.0027817026154846,
+        "ci95": [
+          -2.193707948085068,
+          -1.8428926014001206
+        ],
+        "late_orders_covered": 1.0
+      },
+      {
+        "strata": "seller_id",
+        "difference": -1.9803953647708576,
+        "ci95": [
+          -2.0273994439600327,
+          -1.9290476962032945
+        ],
+        "late_orders_covered": 0.9912239460899546
+      },
+      {
+        "strata": "freight_band",
+        "difference": -2.003827743143646,
+        "ci95": [
+          -2.13302978725457,
+          -1.850203631689628
+        ],
+        "late_orders_covered": 1.0
+      },
+      {
+        "strata": "month",
+        "difference": -1.9914335355806476,
+        "ci95": [
+          -2.10573340939265,
+          -1.7951261536500795
+        ],
+        "late_orders_covered": 0.9998432847516063
+      },
+      {
+        "strata": "category x customer_state x freight_band",
+        "difference": -2.0025518230327632,
+        "ci95": [
+          -2.053137309506769,
+          -1.95358704341045
+        ],
+        "late_orders_covered": 0.9893433631092305
+      }
+    ],
+    "reviews_created_after_delivery": {
+      "n_late": 1630,
+      "n_on_time": 89218,
+      "median_days_late_after": 2.0,
+      "median_days_late_all": 7.0,
+      "mean_difference": -0.76489493509178
+    }
+  },
+  "model": {
+    "selected": "random_forest",
+    "split": {
+      "train": {
+        "rows": 54334,
+        "late_rate": 0.05306069864173446,
+        "from": "2016-09-15",
+        "to": "2018-03-01"
+      },
+      "validation": {
+        "rows": 17354,
+        "late_rate": 0.08655065114670969,
+        "from": "2018-03-03",
+        "to": "2018-05-24"
+      },
+      "test": {
+        "rows": 19295,
+        "late_rate": 0.034931329359937806,
+        "from": "2018-05-26",
+        "to": "2018-08-29"
+      },
+      "purged_unknown_outcome": 5487
+    },
+    "validation": {
+      "dummy": {
+        "pr_auc": 0.08655065114670969,
+        "roc_auc": 0.5,
+        "precision": 0.08655065114670969,
+        "recall": 1.0,
+        "f1": 0.15931268561731013,
+        "threshold": 0.05306069864173446,
+        "late_rate": 0.08655065114670969,
+        "confusion_matrix": [
+          [
+            0,
+            15852
+          ],
+          [
+            0,
+            1502
+          ]
+        ]
+      },
+      "logistic_regression": {
+        "pr_auc": 0.1741294748122712,
+        "roc_auc": 0.6794435579711533,
+        "precision": 0.2244814965433103,
+        "recall": 0.36750998668442075,
+        "f1": 0.27871749558192377,
+        "threshold": 0.5755413339678687,
+        "late_rate": 0.08655065114670969,
+        "confusion_matrix": [
+          [
+            13945,
+            1907
+          ],
+          [
+            950,
+            552
+          ]
+        ]
+      },
+      "random_forest": {
+        "pr_auc": 0.17801191288131551,
+        "roc_auc": 0.6641394407927121,
+        "precision": 0.19386204800972348,
+        "recall": 0.4247669773635153,
+        "f1": 0.2662215731274776,
+        "threshold": 0.40892624132009664,
+        "late_rate": 0.08655065114670969,
+        "confusion_matrix": [
+          [
+            13199,
+            2653
+          ],
+          [
+            864,
+            638
+          ]
+        ]
+      }
+    },
+    "test": {
+      "pr_auc": 0.06931971667378034,
+      "roc_auc": 0.7211120321859896,
+      "precision": 0.07750865051903114,
+      "recall": 0.49851632047477745,
+      "f1": 0.13415851467358755,
+      "threshold": 0.40892624132009664,
+      "late_rate": 0.034931329359937806,
+      "confusion_matrix": [
+        [
+          14622,
+          3999
+        ],
+        [
+          338,
+          336
+        ]
+      ]
+    },
+    "test_dummy": {
+      "pr_auc": 0.034931329359937806,
+      "roc_auc": 0.5,
+      "precision": 0.034931329359937806,
+      "recall": 1.0,
+      "f1": 0.06750463217987882,
+      "threshold": 0.05306069864173446,
+      "late_rate": 0.034931329359937806,
+      "confusion_matrix": [
+        [
+          0,
+          18621
+        ],
+        [
+          0,
+          674
+        ]
+      ]
+    }
+  },
+  "exclusions": {
+    "all_orders": 99441,
+    "excluded_not_delivered_status": 2963,
+    "excluded_missing_dates": 8,
+    "excluded_delivered_before_purchase": 0,
+    "excluded_no_items": 0,
+    "analysed_orders": 96470,
+    "analysed_without_review": 646
+  }
+}
